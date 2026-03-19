@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prof. Gustavo Quites — Personal Trainer Belo Horizonte</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1D9E75;
+    --green-dark: #085041;
+    --green-light: #E1F5EE;
+    --green-mid: #1D9E75;
+    --page-bg: #f4f7f5;
+    --surface: #ffffff;
+    --surface-2: #f0f7f3;
+    --border: #cce8d8;
+    --border-light: #e2f0e8;
+    --text: #0a2e1e;
+    --text-muted: #4a7060;
+    --text-hint: #85a898;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--page-bg); color: var(--text); min-height: 100vh; }
+
+  /* NAV */
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 2rem; border-bottom: 1px solid var(--border-light); position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); z-index: 100; }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 2px; color: var(--green-dark); }
+  .nav-btn { background: var(--green); color: white; border: none; padding: 0.6rem 1.4rem; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+  .nav-btn:hover { background: var(--green-dark); }
+
+  /* HERO */
+  .hero { padding: 5rem 2rem 4rem; text-align: center; max-width: 800px; margin: 0 auto; }
+  .hero-tag { display: inline-block; background: var(--green-light); border: 1px solid var(--border); color: var(--green-dark); font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; letter-spacing: 2px; margin-bottom: 1.2rem; color: var(--text); }
+  .hero h1 span { color: var(--green); }
+  .hero p { font-size: 1.1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 2.5rem; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--green); color: white; border: none; padding: 0.9rem 2rem; border-radius: 50px; font-size: 1rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 0.9rem 2rem; border-radius: 50px; font-size: 1rem; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+  .btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--border-light); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); margin: 2rem 0 0; }
+  .stat { padding: 2rem 1.5rem; text-align: center; background: var(--surface); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--green); letter-spacing: 1px; display: block; }
+  .stat-label { font-size: 0.8rem; color: var(--text-hint); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.2rem; }
+
+  /* SERVICES */
+  .section { padding: 4rem 2rem; max-width: 1000px; margin: 0 auto; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 2px; margin-bottom: 0.5rem; color: var(--text); }
+  .section-sub { color: var(--text-muted); margin-bottom: 2.5rem; font-size: 0.95rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+  .card { background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 1.8rem; transition: border-color 0.2s, box-shadow 0.2s; }
+  .card:hover { border-color: var(--green); box-shadow: 0 4px 20px rgba(29,158,117,0.08); }
+  .card-icon { width: 44px; height: 44px; background: var(--green-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .card-icon svg { width: 22px; height: 22px; stroke: var(--green); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text); }
+  .card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+  .card-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--green); letter-spacing: 1px; }
+  .card-price span { font-family: 'DM Sans', sans-serif; font-size: 0.8rem; color: var(--text-hint); font-weight: 400; }
+
+  /* AVALIAÇÃO */
+  .avaliacao-section { background: var(--surface-2); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); padding: 4rem 2rem; }
+  .avaliacao-inner { max-width: 700px; margin: 0 auto; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  @media (max-width: 500px) { .form-grid { grid-template-columns: 1fr; } }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .form-group input, .form-group select, .form-group textarea {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; padding: 0.7rem 1rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(29,158,117,0.1); }
+  .form-group select option { background: var(--surface); color: var(--text); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-full { grid-column: 1 / -1; }
+  .submit-btn { width: 100%; background: var(--green); color: white; border: none; padding: 1rem; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: 0.5rem; transition: all 0.2s; }
+  .submit-btn:hover:not(:disabled) { background: var(--green-dark); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* RESULTADO */
+  #resultado { margin-top: 2rem; display: none; }
+  .resultado-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+  .resultado-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light); }
+  .resultado-header h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 1px; color: var(--green-dark); }
+  .treino-content { font-size: 0.92rem; line-height: 1.8; color: var(--text); white-space: pre-wrap; }
+  .loading { text-align: center; padding: 2rem; color: var(--text-muted); }
+  .loading-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin: 0 3px; animation: bounce 1.2s infinite; }
+  .loading-dot:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce { 0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-10px)} }
+
+  /* CONTATO */
+  .contato { padding: 4rem 2rem; max-width: 600px; margin: 0 auto; text-align: center; }
+  .whatsapp-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: #25D366; color: white; text-decoration: none; padding: 1rem 2rem; border-radius: 50px; font-weight: 600; font-size: 1rem; margin-top: 1.5rem; transition: background 0.2s; }
+  .whatsapp-btn:hover { background: #1ebe5a; }
+  .whatsapp-btn svg { width: 22px; height: 22px; fill: white; }
+  footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border-light); color: var(--text-hint); font-size: 0.82rem; }
+
+  /* ABAS */
+  .abas { display: flex; gap: 0.4rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .aba { background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 0.5rem 1rem; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+  .aba:hover { border-color: var(--green); color: var(--green); }
+  .aba-ativa { background: var(--green-light); border-color: var(--green); color: var(--green-dark); font-weight: 600; }
+
+  /* FICHA */
+  .ficha-bloco { background: var(--surface); border: 1px solid var(--border-light); border-radius: 10px; padding: 1.4rem; margin-bottom: 1rem; }
+  .ficha-bloco-titulo { font-size: 0.78rem; font-weight: 700; color: var(--green-dark); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1rem; }
+
+  /* INSTRUÇÕES DOS TESTES */
+  .instrucoes-teste { background: var(--green-light); border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin-bottom: 1.2rem; }
+  .instrucoes-titulo { font-size: 0.78rem; font-weight: 700; color: var(--green-dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.6rem; }
+  .instrucoes-lista { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
+  .instrucoes-lista li { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+  .instrucoes-lista strong { color: var(--text); font-weight: 600; }
+  /* PIX */
+  .pix-btn { width:100%; margin-top:1rem; background:var(--green-light); color:var(--green-dark); border:1px solid var(--border); border-radius:8px; padding:0.6rem 1rem; font-family:'DM Sans',sans-serif; font-size:0.88rem; font-weight:600; cursor:pointer; transition:all 0.2s; }
+  .pix-btn:hover { background:var(--green); color:white; border-color:var(--green); }
+  .pix-section { padding:4rem 2rem; background:var(--surface); border-top:1px solid var(--border-light); }
+  .pix-inner { max-width:520px; margin:0 auto; }
+  .pix-card { background:var(--surface-2); border:1.5px solid var(--border); border-radius:var(--radius); padding:2rem; text-align:center; }
+  .pix-chave { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:0.9rem 1.2rem; font-size:1.05rem; font-weight:700; color:var(--green-dark); letter-spacing:0.5px; margin:1rem 0; cursor:pointer; transition:background 0.2s; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  .pix-chave:hover { background:var(--green-light); }
+  .pix-steps { text-align:left; margin-top:1.5rem; display:flex; flex-direction:column; gap:0.7rem; }
+  .pix-step { display:flex; align-items:flex-start; gap:0.8rem; font-size:0.9rem; color:var(--text-muted); }
+  .pix-step-num { min-width:24px; height:24px; background:var(--green); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; flex-shrink:0; margin-top:1px; }
+  .copiado-msg { display:none; font-size:0.82rem; color:var(--green); font-weight:600; margin-top:0.3rem; text-align:center; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">GUSTAVO QUITES</div>
+  <button class="nav-btn" onclick="document.getElementById('avaliacao').scrollIntoView({behavior:'smooth'})">Quero meu treino grátis</button>
+</nav>
+
+<!-- HERO -->
+<section style="padding-top: 1rem;">
+  <div class="hero">
+    <div class="hero-tag">✦ 18 anos de experiência</div>
+    <h1>Seu corpo.<br><span>Seu treino.</span><br>Seu resultado.</h1>
+    <p>Avaliação física personalizada e treinos montados especialmente para você — com acompanhamento profissional de um especialista em educação física.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('avaliacao').scrollIntoView({behavior:'smooth'})">Fazer avaliação gratuita</button>
+      <button class="btn-outline" onclick="document.getElementById('servicos').scrollIntoView({behavior:'smooth'})">Ver planos</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="stat-num">18+</span><div class="stat-label">Anos de experiência</div></div>
+    <div class="stat"><span class="stat-num">100%</span><div class="stat-label">Treino personalizado</div></div>
+    <div class="stat"><span class="stat-num">Online</span><div class="stat-label">Atendo em todo Brasil</div></div>
+    <div class="stat"><span class="stat-num">BH</span><div class="stat-label">e todo o Brasil</div></div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="section" id="servicos">
+  <div class="section-title">Planos e serviços</div>
+  <div class="section-sub">Escolha o plano ideal para o seu objetivo</div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+      </div>
+      <h3>Planilha de Treino</h3>
+      <p>Treino personalizado no PDF com base no seu objetivo e nível de condicionamento.</p>
+      <div class="card-price">R$49 <span>pagamento único</span></div>
+      <button onclick="document.getElementById('pagamento').scrollIntoView({behavior:'smooth'})" class="pix-btn">Pagar via Pix</button>
+    </div>
+    <div class="card" style="border-color:var(--green); border-width:2px;">
+      <div style="font-size:0.7rem; color:var(--green-dark); font-weight:600; letter-spacing:1px; margin-bottom:0.6rem; text-transform:uppercase;">⭐ Mais popular</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <h3>Assessoria Mensal</h3>
+      <p>Treino + acompanhamento semanal pelo WhatsApp + ajustes mensais conforme evolução.</p>
+      <div class="card-price">R$199 <span>/mês</span></div>
+      <button onclick="document.getElementById('pagamento').scrollIntoView({behavior:'smooth'})" class="pix-btn">Pagar via Pix</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <h3>Turma Online</h3>
+      <p>Aulas ao vivo em grupo, 3x por semana. Treino funcional e emagrecimento.</p>
+      <div class="card-price">R$89 <span>/mês</span></div>
+      <button onclick="document.getElementById('pagamento').scrollIntoView({behavior:'smooth'})" class="pix-btn">Pagar via Pix</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAGAMENTO -->
+<section class="pix-section" id="pagamento">
+  <div class="pix-inner">
+    <div class="section-title" style="text-align:center;">Pagamento via Pix</div>
+    <div class="section-sub" style="text-align:center; margin-bottom:1.5rem;">Rápido, seguro e sem taxas</div>
+    <div class="pix-card">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:0.8rem;">
+        <path d="M19.5 5L5 19.5L19.5 34L24 29.5L13 18.5L24 7.5L19.5 5Z" fill="#1D9E75"/>
+        <path d="M28.5 5L43 19.5L28.5 34L24 29.5L35 18.5L24 7.5L28.5 5Z" fill="#085041"/>
+        <path d="M5 28.5L19.5 43L24 38.5L13 27.5L24 16.5L19.5 14L5 28.5Z" fill="#085041"/>
+        <path d="M43 28.5L28.5 43L24 38.5L35 27.5L24 16.5L28.5 14L43 28.5Z" fill="#1D9E75"/>
+      </svg>
+      <div style="font-size:0.8rem; color:var(--text-hint); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.3rem;">Beneficiário</div>
+      <div style="font-size:1.1rem; font-weight:700; color:var(--text);">Gustavo Henrique de Souza Quites</div>
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-top:0.2rem;">CPF: 060.956.056-52</div>
+
+      <div style="font-size:0.8rem; color:var(--text-hint); text-transform:uppercase; letter-spacing:1px; margin:1.2rem 0 0;">Chave Pix — toque para copiar</div>
+      <div class="pix-chave" onclick="copiarPix()">
+        <span id="chave-texto">060.956.056-52</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; color:var(--green);"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </div>
+      <div class="copiado-msg" id="copiado-msg">✓ Chave copiada!</div>
+
+      <div class="pix-steps">
+        <div class="pix-step"><span class="pix-step-num">1</span><span>Abra o app do seu banco e acesse a área <strong>Pix</strong></span></div>
+        <div class="pix-step"><span class="pix-step-num">2</span><span>Escolha <strong>Pix Copia e Cola</strong> ou <strong>Pagar com chave</strong></span></div>
+        <div class="pix-step"><span class="pix-step-num">3</span><span>Cole ou digite a chave: <strong>060.956.056-52</strong></span></div>
+        <div class="pix-step"><span class="pix-step-num">4</span><span>Confirme o nome <strong>Gustavo Henrique de Souza Quites</strong> e o valor do plano escolhido</span></div>
+        <div class="pix-step"><span class="pix-step-num">5</span><span>Envie o comprovante pelo <strong>WhatsApp</strong> para ativar seu plano</span></div>
+      </div>
+
+      <a href="https://wa.me/5531988863096?text=Olá Gustavo! Acabei de fazer o pagamento via Pix. Segue o comprovante!" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; margin-top:1.5rem; background:#25D366; color:white; text-decoration:none; padding:0.7rem 1.5rem; border-radius:50px; font-weight:600; font-size:0.9rem; transition:background 0.2s;">
+        <svg viewBox="0 0 24 24" style="width:18px; height:18px; fill:white;" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Enviar comprovante
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÃO -->
+<section class="avaliacao-section" id="avaliacao">
+  <div class="avaliacao-inner">
+    <div class="section-title" style="color:var(--text);">Ficha de Avaliação Física</div>
+    <div class="section-sub" style="color:var(--text-muted);">Preencha os dados abaixo com o professor durante sua avaliação presencial gratuita</div>
+
+    <!-- ABAS -->
+    <div class="abas">
+      <button class="aba aba-ativa" onclick="trocarAba(0)">1. Identificação</button>
+      <button class="aba" onclick="trocarAba(1)">2. Medidas</button>
+      <button class="aba" onclick="trocarAba(2)">3. Dobras</button>
+      <button class="aba" onclick="trocarAba(3)">4. Gasto Energético</button>
+      <button class="aba" onclick="trocarAba(4)">5. Cardio</button>
+    </div>
+
+    <!-- ABA 1: IDENTIFICAÇÃO E ANAMNESE -->
+    <div class="aba-content" id="aba-0">
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Dados pessoais</div>
+        <div class="form-grid">
+          <div class="form-group form-full"><label>Nome completo</label><input type="text" id="nome" placeholder="Nome do aluno"></div>
+          <div class="form-group"><label>Data de nascimento</label><input type="date" id="nascimento"></div>
+          <div class="form-group"><label>Sexo</label>
+            <select id="sexo"><option value="">Selecione</option><option>Masculino</option><option>Feminino</option></select>
+          </div>
+          <div class="form-group"><label>Profissão</label><input type="text" id="profissao" placeholder="Ex: professor, vendedor..."></div>
+          <div class="form-group"><label>Telefone</label><input type="tel" id="telefone" placeholder="(31) 99999-9999"></div>
+        </div>
+      </div>
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Anamnese</div>
+        <div class="form-grid">
+          <div class="form-group form-full">
+            <label>Objetivo principal</label>
+            <select id="objetivo">
+              <option value="">Selecione</option>
+              <option>Emagrecimento / perda de gordura</option>
+              <option>Hipertrofia / ganho de massa muscular</option>
+              <option>Condicionamento físico e saúde</option>
+              <option>Definição muscular</option>
+              <option>Reabilitação / prevenção de lesões</option>
+              <option>Treino funcional / qualidade de vida</option>
+              <option>Preparação para competição</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nível de atividade física</label>
+            <select id="nivel">
+              <option value="">Selecione</option>
+              <option>Sedentário</option>
+              <option>Irregularmente ativo</option>
+              <option>Ativo (treina 3x/semana)</option>
+              <option>Muito ativo (treina 5x ou mais)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tempo de prática (anos)</label>
+            <input type="number" id="tempo_pratica" placeholder="Ex: 2" min="0">
+          </div>
+          <div class="form-group"><label>Dias disponíveis p/ treinar</label>
+            <select id="dias"><option value="">Selecione</option><option>2 dias/semana</option><option>3 dias/semana</option><option>4 dias/semana</option><option>5 dias/semana</option><option>6 dias/semana</option></select>
+          </div>
+          <div class="form-group"><label>Disponibilidade de horário</label>
+            <select id="horario"><option value="">Selecione</option><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Flexível</option></select>
+          </div>
+          <div class="form-group form-full"><label>Doenças preexistentes</label>
+            <input type="text" id="doencas" placeholder="Ex: hipertensão, diabetes, cardiopatia... (ou nenhuma)">
+          </div>
+          <div class="form-group form-full"><label>Lesões ou limitações físicas</label>
+            <textarea id="lesoes" placeholder="Ex: dor no joelho, hérnia de disco, cirurgia recente... (ou nenhuma)"></textarea>
+          </div>
+          <div class="form-group form-full"><label>Medicamentos em uso</label>
+            <input type="text" id="medicamentos" placeholder="Ex: losartana, metformina... (ou nenhum)">
+          </div>
+          <div class="form-group form-full"><label>Hábitos: tabagismo / álcool / sono</label>
+            <input type="text" id="habitos" placeholder="Ex: não fumante, uso social de álcool, dorme 7h por noite">
+          </div>
+        </div>
+      </div>
+      <button class="submit-btn" onclick="trocarAba(1)" style="margin-top:0.5rem;">Próximo: Medidas Corporais →</button>
+    </div>
+
+    <!-- ABA 2: MEDIDAS CORPORAIS -->
+    <div class="aba-content" id="aba-1" style="display:none;">
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Medidas antropométricas</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Peso (kg)</label><input type="number" id="peso" step="0.1" placeholder="Ex: 75.5"></div>
+          <div class="form-group"><label>Estatura (cm)</label><input type="number" id="altura" step="0.1" placeholder="Ex: 172.0"></div>
+          <div class="form-group"><label>Envergadura (cm)</label><input type="number" id="envergadura" step="0.1" placeholder="Ex: 174.0"></div>
+          <div class="form-group"><label>IMC calculado</label><input type="text" id="imc_display" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+        </div>
+      </div>
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Circunferências (cm)</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Pescoço</label><input type="number" id="c_pescoco" step="0.1" placeholder="cm"></div>
+          <div class="form-group"><label>Tórax</label><input type="number" id="c_torax" step="0.1" placeholder="cm"></div>
+          <div class="form-group"><label>Cintura</label><input type="number" id="c_cintura" step="0.1" placeholder="cm"></div>
+          <div class="form-group"><label>Quadril</label><input type="number" id="c_quadril" step="0.1" placeholder="cm"></div>
+          <div class="form-group"><label>RCQ (cintura/quadril)</label><input type="text" id="rcq_display" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>Abdome</label><input type="number" id="c_abdome" step="0.1" placeholder="cm"></div>
+          <div class="form-group"><label>Braço direito relaxado</label><input type="number" id="c_braco_r" step="0.1" placeholder="cm"></div>
+          <div class="form-group"><label>Braço direito contraído</label><input type="number" id="c_braco_c" step="0.1" placeholder="cm"></div>
+          <div class="form-group"><label>Antebraço direito</label><input type="number" id="c_antebraco" step="0.1" placeholder="cm"></div>
+          <div class="form-group"><label>Coxa direita</label><input type="number" id="c_coxa" step="0.1" placeholder="cm"></div>
+          <div class="form-group"><label>Panturrilha direita</label><input type="number" id="c_panturrilha" step="0.1" placeholder="cm"></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+        <button class="submit-btn" onclick="trocarAba(0)" style="background:var(--surface-2); border:1px solid var(--border); color:var(--text-muted); flex:1; min-width:120px;">← Voltar</button>
+        <button class="submit-btn" onclick="trocarAba(2)" style="flex:2; min-width:180px;">Próximo: Dobras Cutâneas →</button>
+      </div>
+    </div>
+
+    <!-- ABA 3: DOBRAS CUTÂNEAS -->
+    <div class="aba-content" id="aba-2" style="display:none;">
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Dobras cutâneas (mm) — Protocolo de Pollock</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Peitoral</label><input type="number" id="d_peitoral" step="0.1" placeholder="mm"></div>
+          <div class="form-group"><label>Axilar média</label><input type="number" id="d_axilar" step="0.1" placeholder="mm"></div>
+          <div class="form-group"><label>Tríceps</label><input type="number" id="d_triceps" step="0.1" placeholder="mm"></div>
+          <div class="form-group"><label>Subescapular</label><input type="number" id="d_subescapular" step="0.1" placeholder="mm"></div>
+          <div class="form-group"><label>Abdominal</label><input type="number" id="d_abdominal" step="0.1" placeholder="mm"></div>
+          <div class="form-group"><label>Supra-ilíaca</label><input type="number" id="d_suprailíaca" step="0.1" placeholder="mm"></div>
+          <div class="form-group"><label>Coxa</label><input type="number" id="d_coxa" step="0.1" placeholder="mm"></div>
+          <div class="form-group"><label>Panturrilha medial</label><input type="number" id="d_panturrilha" step="0.1" placeholder="mm"></div>
+        </div>
+      </div>
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Composição corporal estimada</div>
+        <div class="form-grid">
+          <div class="form-group"><label>% de gordura estimado</label><input type="number" id="perc_gordura" step="0.1" placeholder="Ex: 22.5"></div>
+          <div class="form-group"><label>Massa gorda (kg)</label><input type="text" id="massa_gorda_display" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>Massa magra (kg)</label><input type="text" id="massa_magra_display" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>Peso ideal estimado (kg)</label><input type="number" id="peso_ideal" step="0.1" placeholder="Calculado pelo professor"></div>
+        </div>
+      </div>
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Hidratação diária recomendada</div>
+        <div class="instrucoes-teste">
+          <div class="instrucoes-titulo">Base científica</div>
+          <ol class="instrucoes-lista">
+            <li><strong>Base:</strong> 35 ml/kg para adultos (18–59 anos) · 40 ml/kg para jovens (≤17 anos) · 30 ml/kg para idosos (≥60 anos) — OMS / Ministério da Saúde BR</li>
+            <li><strong>Ajuste por sexo:</strong> +300 ml para homens — EFSA (2010) e NASEM (2005)</li>
+            <li><strong>Ajuste por atividade:</strong> sedentário +0 ml · ativo (3×/sem) +300 ml · muito ativo (5×/sem ou mais) +600 ml — ACSM Position Stand, Sawka et al. (2007)</li>
+            <li>O resultado indica a ingestão total de líquidos. Aproximadamente 20% vem dos alimentos — o restante deve vir de água e bebidas</li>
+          </ol>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label>Ingestão total recomendada (ml/dia)</label><input type="text" id="agua_total" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>Ingestão de água pura (ml/dia)</label><input type="text" id="agua_pura" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>Em copos de 200 ml</label><input type="text" id="agua_copos" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>Em garrafas de 500 ml</label><input type="text" id="agua_garrafas" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-hint); margin-top:0.5rem;">* Calculado automaticamente com base no peso, idade, sexo e nível de atividade informados na Aba 1.</p>
+      </div>
+      <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+        <button class="submit-btn" onclick="trocarAba(1)" style="background:var(--surface-2); border:1px solid var(--border); color:var(--text-muted); flex:1; min-width:120px;">← Voltar</button>
+        <button class="submit-btn" onclick="trocarAba(3)" style="flex:2; min-width:180px;">Próximo: Gasto Energético →</button>
+      </div>
+    </div>
+
+    <!-- ABA 4: GASTO ENERGÉTICO -->
+    <div class="aba-content" id="aba-3" style="display:none;">
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Taxa Metabólica Basal — Harris-Benedict revisada (Roza & Shizgal, 1984)</div>
+        <div class="instrucoes-teste">
+          <div class="instrucoes-titulo">Base científica</div>
+          <ol class="instrucoes-lista">
+            <li><strong>Homens:</strong> TMB = 88,362 + (13,397 × peso kg) + (4,799 × altura cm) − (5,677 × idade) — Roza & Shizgal, <em>Am J Clin Nutr</em> 40:168–182, 1984</li>
+            <li><strong>Mulheres:</strong> TMB = 447,593 + (9,247 × peso kg) + (3,098 × altura cm) − (4,330 × idade)</li>
+            <li>Precisão de ±14% em indivíduos normalmente nutridos (PubMed PMID: 6741850)</li>
+          </ol>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label>TMB calculada (kcal/dia)</label><input type="text" id="tmb_display" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>TMB em kJ/dia</label><input type="text" id="tmb_kj" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+        </div>
+      </div>
+
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Gasto Energético por METs — Compêndio de Ainsworth et al. (2011)</div>
+        <div class="instrucoes-teste">
+          <div class="instrucoes-titulo">Como usar</div>
+          <ol class="instrucoes-lista">
+            <li>Fórmula: <strong>kcal = MET × peso (kg) × duração (h)</strong> — Ainsworth et al., <em>Med Sci Sports Exerc</em> 43(8):1575–1581, 2011</li>
+            <li>Registre as principais atividades do dia do aluno com seus respectivos METs e duração</li>
+            <li>METs de referência: dormir 0,95 · sentado 1,3 · caminhada leve 2,8 · caminhada rápida 4,3 · musculação moderada 5,0 · corrida leve 7,0 · ciclismo moderado 6,8 · natação 6,0 · futebol 7,0</li>
+            <li>O GET final = TMB + soma do gasto de todas as atividades registradas</li>
+          </ol>
+        </div>
+        <div id="mets-lista"></div>
+        <button onclick="adicionarAtividade()" style="background:var(--green-light); border:1px dashed var(--green); color:var(--green-dark); padding:0.6rem 1.2rem; border-radius:8px; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:0.88rem; margin-top:0.5rem; width:100%; font-weight:600;">+ Adicionar atividade</button>
+        <div class="form-grid" style="margin-top:1rem;">
+          <div class="form-group"><label>Gasto atividades (kcal/dia)</label><input type="text" id="get_atividades" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>GET Total (kcal/dia)</label><input type="text" id="get_total" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+        </div>
+      </div>
+
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Meta calórica e distribuição de macronutrientes</div>
+        <div class="instrucoes-teste">
+          <div class="instrucoes-titulo">Base científica</div>
+          <ol class="instrucoes-lista">
+            <li><strong>Emagrecimento:</strong> déficit de 500 kcal/dia → perda de ~0,5 kg/semana — ACSM/AND/DC Joint Position Statement (2016)</li>
+            <li><strong>Hipertrofia:</strong> superávit de 300–500 kcal/dia — Phillips & Van Loon, <em>J Sports Sci</em> 29(S1), 2011</li>
+            <li><strong>Proteína:</strong> 1,6–2,2 g/kg — Morton et al., <em>Br J Sports Med</em> 52:376–384, 2018</li>
+            <li><strong>Carboidratos:</strong> 45–65% GET · <strong>Gorduras:</strong> 20–35% GET — IOM/DRI, 2005</li>
+          </ol>
+        </div>
+        <div class="form-grid">
+          <div class="form-group form-full">
+            <label>Objetivo calórico</label>
+            <select id="obj_calorico" onchange="calcMetas()">
+              <option value="">Selecione</option>
+              <option value="emagrecer">Emagrecimento (déficit −500 kcal)</option>
+              <option value="manutenção">Manutenção (= GET)</option>
+              <option value="hipertrofia">Hipertrofia (superávit +400 kcal)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Meta calórica diária (kcal)</label><input type="text" id="meta_kcal" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>Proteína (g/dia) — 1,8 g/kg</label><input type="text" id="macro_ptn" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>Carboidratos (g/dia) — 50% kcal</label><input type="text" id="macro_cho" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>Gorduras (g/dia) — 25% kcal</label><input type="text" id="macro_fat" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>Proteína por refeição (4 ref.)</label><input type="text" id="macro_ptn_ref" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-hint); margin-top:0.5rem;">⚠️ Estes são valores de referência para orientação. A prescrição de dieta é responsabilidade exclusiva do nutricionista (CFN).</p>
+      </div>
+
+      <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+        <button class="submit-btn" onclick="trocarAba(2)" style="background:var(--surface-2); border:1px solid var(--border); color:var(--text-muted); flex:1; min-width:120px;">← Voltar</button>
+        <button class="submit-btn" onclick="trocarAba(4)" style="flex:2; min-width:180px;">Próximo: Avaliação Cardio →</button>
+      </div>
+    </div>
+
+    <!-- ABA 5: CARDIO E COOPER -->
+    <div class="aba-content" id="aba-4" style="display:none;">
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Pressão arterial e frequência cardíaca</div>
+        <div class="form-grid">
+          <div class="form-group"><label>PA em repouso</label><input type="text" id="pa_repouso" placeholder="Ex: 120/80 mmHg"></div>
+          <div class="form-group"><label>FC em repouso (bpm)</label><input type="number" id="fc_repouso" placeholder="Ex: 68"></div>
+          <div class="form-group"><label>FC máxima estimada — Tanaka (2001)</label><input type="text" id="fc_max_display" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>Zona alvo 60–80% FCmáx (bpm)</label><input type="text" id="zona_alvo_display" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>PA pós-esforço</label><input type="text" id="pa_esforco" placeholder="Ex: 140/90 mmHg"></div>
+          <div class="form-group"><label>FC pós-esforço (bpm)</label><input type="number" id="fc_esforco" placeholder="Ex: 145"></div>
+          <div class="form-group"><label>FC recuperação 1 min (bpm)</label><input type="number" id="fc_rec1" placeholder="Ex: 110"></div>
+          <div class="form-group"><label>Índice de recuperação</label><input type="text" id="rec_display" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+        </div>
+      </div>
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Teste de Cooper (12 minutos)</div>
+        <div class="instrucoes-teste">
+          <div class="instrucoes-titulo">Como aplicar o teste</div>
+          <ol class="instrucoes-lista">
+            <li>Realize em pista de atletismo (400m) ou local plano e medido</li>
+            <li>Aquecimento leve de 5 minutos antes do início</li>
+            <li>Ao sinal, o aluno corre/caminha o máximo possível por <strong>12 minutos exatos</strong></li>
+            <li>Ao final, registre a distância total percorrida em metros</li>
+            <li>Aguarde 5 min e meça a FC de recuperação</li>
+            <li>Contraindicado para sedentários severos, cardiopatas ou gestantes</li>
+          </ol>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label>Distância percorrida (metros)</label><input type="number" id="cooper_dist" placeholder="Ex: 2400" oninput="calcCooper()"></div>
+          <div class="form-group"><label>VO₂ máx estimado (ml/kg/min)</label><input type="text" id="vo2_display" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group form-full"><label>Classificação do resultado</label><input type="text" id="cooper_class" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group form-full"><label>Observações do teste</label><textarea id="obs_cooper" placeholder="Ex: aluno parou 2x, terreno plano, clima quente..."></textarea></div>
+        </div>
+      </div>
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Teste de Caminhada de 1 Milha — Rockport</div>
+        <div class="instrucoes-teste">
+          <div class="instrucoes-titulo">Como aplicar o teste</div>
+          <ol class="instrucoes-lista">
+            <li>Indicado para sedentários, idosos ou alunos com limitações físicas</li>
+            <li>Local plano e medido — 1 milha = <strong>1.609 metros</strong> (4 voltas em pista de 400m)</li>
+            <li>O aluno caminha (sem correr) na maior velocidade que conseguir manter</li>
+            <li>Cronometre o tempo total para completar 1 milha</li>
+            <li>Imediatamente ao final, meça a FC (primeiros 15 segundos × 4)</li>
+            <li>VO₂ máx calculado automaticamente pela fórmula de Kline et al. (1987)</li>
+          </ol>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label>Tempo para completar 1 milha (min)</label><input type="number" id="rockport_tempo" step="0.1" placeholder="Ex: 14.5" oninput="calcRockport()"></div>
+          <div class="form-group"><label>FC ao final do teste (bpm)</label><input type="number" id="rockport_fc" placeholder="Ex: 132" oninput="calcRockport()"></div>
+          <div class="form-group"><label>VO₂ máx estimado (ml/kg/min)</label><input type="text" id="rockport_vo2" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group"><label>Classificação do resultado</label><input type="text" id="rockport_class" placeholder="—" readonly style="background:var(--green-light); color:var(--green-dark); font-weight:600;"></div>
+          <div class="form-group form-full"><label>Observações do teste</label><textarea id="obs_rockport" placeholder="Ex: aluno manteve ritmo constante, leve inclinação no percurso..."></textarea></div>
+        </div>
+      </div>
+      <div class="ficha-bloco">
+        <div class="ficha-bloco-titulo">Objetivo e prescrição</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Dias disponíveis p/ treinar</label>
+            <select id="dias_treino"><option value="">Selecione</option><option>2 dias/semana</option><option>3 dias/semana</option><option>4 dias/semana</option><option>5 dias/semana</option><option>6 dias/semana</option></select>
+          </div>
+          <div class="form-group">
+            <label>Local de treino</label>
+            <select id="local"><option value="">Selecione</option><option>Academia completa</option><option>Em casa (sem equipamentos)</option><option>Em casa (com halteres/elásticos)</option><option>Ar livre / parque</option></select>
+          </div>
+          <div class="form-group form-full"><label>Observações gerais do professor</label><textarea id="obs_gerais" placeholder="Impressões, prioridades, observações importantes..."></textarea></div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+        <button class="submit-btn" onclick="trocarAba(3)" style="background:var(--surface-2); border:1px solid var(--border); color:var(--text-muted); flex:1; min-width:120px;">← Voltar</button>
+        <button class="submit-btn" id="btn-avaliar" onclick="gerarTreino()" style="flex:2; min-width:180px;">Gerar prescrição de treino →</button>
+      </div>
+
+      <div id="resultado" style="display:none; margin-top:2rem;">
+        <div class="resultado-card">
+          <div class="resultado-header">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5DCAA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <h3>Prescrição de treino</h3>
+          </div>
+          <div id="treino-content" class="treino-content"></div>
+        </div>
+        <div style="margin-top:1.5rem; padding:1.2rem; background:var(--green-light); border:1px solid var(--border); border-radius:10px; font-size:0.88rem; color:var(--text-muted); line-height:1.6;">
+        <strong style="color:var(--green-dark);">📲 Quer iniciar o acompanhamento?</strong><br>
+          Programa completo com periodização e revisões mensais. Fale pelo WhatsApp!
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato">
+  <div class="section-title">Vamos conversar?</div>
+  <p style="color:var(--text-muted); margin-top:0.8rem; line-height:1.7;">Entre em contato e tire todas as suas dúvidas. Atendo presencialmente em Belo Horizonte e online para todo o Brasil.</p>
+  <a class="whatsapp-btn" href="https://wa.me/5531988863096?text=Olá! Vi seu site e quero saber mais sobre os planos de treino." target="_blank">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Falar no WhatsApp
+  </a>
+</section>
+
+<footer>
+  <p>© 2025 Prof. Gustavo Quites · Educação Física · CREF G-14.510</p>
+  <p style="margin-top:0.4rem;">Feito com ❤️ para te ajudar a chegar lá</p>
+</footer>
+
+<script>
+function trocarAba(idx) {
+  document.querySelectorAll('.aba-content').forEach((el, i) => el.style.display = i === idx ? 'block' : 'none');
+  document.querySelectorAll('.aba').forEach((el, i) => el.classList.toggle('aba-ativa', i === idx));
+}
+
+function copiarPix() {
+  navigator.clipboard.writeText('060.956.056-52').then(() => {
+    const msg = document.getElementById('copiado-msg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 2500);
+  });
+}
+
+function calcTMB() {
+  const peso = parseFloat(document.getElementById('peso')?.value);
+  const altura = parseFloat(document.getElementById('altura')?.value);
+  const nascimento = document.getElementById('nascimento')?.value;
+  const sexo = document.getElementById('sexo')?.value;
+  if (!peso || !altura || !nascimento || !sexo) return;
+  const idade = new Date().getFullYear() - new Date(nascimento).getFullYear();
+  let tmb = sexo === 'Masculino'
+    ? 88.362 + (13.397 * peso) + (4.799 * altura) - (5.677 * idade)
+    : 447.593 + (9.247 * peso) + (3.098 * altura) - (4.330 * idade);
+  tmb = Math.round(tmb);
+  document.getElementById('tmb_display').value = `${tmb.toLocaleString('pt-BR')} kcal/dia`;
+  document.getElementById('tmb_kj').value = `${Math.round(tmb * 4.184).toLocaleString('pt-BR')} kJ/dia`;
+  calcMETs();
+}
+
+let atividadeCount = 0;
+function adicionarAtividade() {
+  atividadeCount++;
+  const id = atividadeCount;
+  const div = document.createElement('div');
+  div.id = `ativ-${id}`;
+  div.style.cssText = 'display:grid; grid-template-columns:2fr 1fr 1fr auto; gap:0.5rem; margin-bottom:0.5rem; align-items:end;';
+  div.innerHTML = `
+    <div class="form-group" style="margin:0"><label style="font-size:0.75rem">Atividade</label>
+      <select id="met-nome-${id}" style="font-size:0.82rem; padding:0.5rem 0.7rem;">
+        <option value="1.3">Sentado / escritório (1,3)</option>
+        <option value="1.8">Em pé / trabalho leve (1,8)</option>
+        <option value="2.8">Caminhada leve 3–4 km/h (2,8)</option>
+        <option value="3.5">Caminhada moderada 5 km/h (3,5)</option>
+        <option value="4.3">Caminhada rápida 6 km/h (4,3)</option>
+        <option value="5.0">Musculação moderada (5,0)</option>
+        <option value="6.0">Musculação intensa / natação (6,0)</option>
+        <option value="6.8">Ciclismo moderado (6,8)</option>
+        <option value="7.0">Corrida leve 8 km/h / futebol (7,0)</option>
+        <option value="9.8">Corrida moderada 10 km/h (9,8)</option>
+        <option value="11.0">Corrida intensa 12 km/h (11,0)</option>
+        <option value="0.95">Sono (0,95)</option>
+        <option value="custom">Outro (MET manual)</option>
+      </select>
+    </div>
+    <div class="form-group" style="margin:0"><label style="font-size:0.75rem">MET</label>
+      <input type="number" id="met-val-${id}" step="0.1" placeholder="MET" style="padding:0.5rem 0.7rem; font-size:0.82rem;" readonly value="1.3">
+    </div>
+    <div class="form-group" style="margin:0"><label style="font-size:0.75rem">Duração (h)</label>
+      <input type="number" id="met-dur-${id}" step="0.25" placeholder="Ex: 1.5" style="padding:0.5rem 0.7rem; font-size:0.82rem;" oninput="calcMETs()">
+    </div>
+    <button onclick="document.getElementById('ativ-${id}').remove(); calcMETs();" style="background:rgba(255,80,80,0.12); border:1px solid rgba(255,80,80,0.25); color:rgba(255,120,120,0.8); border-radius:8px; padding:0.5rem 0.7rem; cursor:pointer; font-size:0.85rem; height:36px; align-self:end; font-family:inherit;">✕</button>`;
+  document.getElementById('mets-lista').appendChild(div);
+  const sel = document.getElementById(`met-nome-${id}`);
+  const metInput = document.getElementById(`met-val-${id}`);
+  sel.addEventListener('change', () => {
+    if (sel.value === 'custom') { metInput.readOnly = false; metInput.value = ''; }
+    else { metInput.readOnly = true; metInput.value = sel.value; }
+    calcMETs();
+  });
+  metInput.addEventListener('input', calcMETs);
+}
+
+function calcMETs() {
+  const peso = parseFloat(document.getElementById('peso')?.value);
+  if (!peso) return;
+  let totalKcal = 0;
+  for (let i = 1; i <= atividadeCount; i++) {
+    if (!document.getElementById(`ativ-${i}`)) continue;
+    const met = parseFloat(document.getElementById(`met-val-${i}`)?.value);
+    const dur = parseFloat(document.getElementById(`met-dur-${i}`)?.value);
+    if (met && dur) totalKcal += met * peso * dur;
+  }
+  const tmbStr = document.getElementById('tmb_display')?.value?.replace(/[^\d]/g,'');
+  const tmb = parseFloat(tmbStr);
+  document.getElementById('get_atividades').value = `${Math.round(totalKcal).toLocaleString('pt-BR')} kcal`;
+  if (tmb) {
+    const get = tmb + Math.round(totalKcal);
+    document.getElementById('get_total').value = `${get.toLocaleString('pt-BR')} kcal/dia`;
+    calcMetas();
+  }
+}
+
+function calcMetas() {
+  const getStr = document.getElementById('get_total')?.value?.replace(/[^\d]/g,'');
+  const get = parseFloat(getStr);
+  const obj = document.getElementById('obj_calorico')?.value;
+  const peso = parseFloat(document.getElementById('peso')?.value);
+  if (!get || !obj || !peso) return;
+  let meta = obj === 'emagrecer' ? get - 500 : obj === 'hipertrofia' ? get + 400 : get;
+  meta = Math.round(meta);
+  const ptn = Math.round(peso * 1.8);
+  const choKcal = Math.round(meta * 0.50);
+  const fatKcal = Math.round(meta * 0.25);
+  document.getElementById('meta_kcal').value = `${meta.toLocaleString('pt-BR')} kcal/dia`;
+  document.getElementById('macro_ptn').value = `${ptn} g (${ptn * 4} kcal)`;
+  document.getElementById('macro_cho').value = `${Math.round(choKcal/4)} g (${choKcal} kcal)`;
+  document.getElementById('macro_fat').value = `${Math.round(fatKcal/9)} g (${fatKcal} kcal)`;
+  document.getElementById('macro_ptn_ref').value = `~${Math.round(ptn/4)} g por refeição`;
+}
+
+function calcIMC() {
+  const p = parseFloat(document.getElementById('peso')?.value);
+  const h = parseFloat(document.getElementById('altura')?.value);
+  if (p && h) {
+    const imc = (p / Math.pow(h/100, 2)).toFixed(1);
+    let cls = imc < 18.5 ? 'Abaixo do peso' : imc < 25 ? 'Peso normal' : imc < 30 ? 'Sobrepeso' : 'Obesidade';
+    document.getElementById('imc_display').value = `${imc} — ${cls}`;
+  }
+}
+
+function calcRCQ() {
+  const cin = parseFloat(document.getElementById('c_cintura')?.value);
+  const quad = parseFloat(document.getElementById('c_quadril')?.value);
+  if (cin && quad) document.getElementById('rcq_display').value = (cin/quad).toFixed(2);
+}
+
+function calcComposicao() {
+  const peso = parseFloat(document.getElementById('peso')?.value);
+  const perc = parseFloat(document.getElementById('perc_gordura')?.value);
+  if (peso && perc) {
+    const gorda = (peso * perc / 100).toFixed(1);
+    const magra = (peso - parseFloat(gorda)).toFixed(1);
+    document.getElementById('massa_gorda_display').value = `${gorda} kg`;
+    document.getElementById('massa_magra_display').value = `${magra} kg`;
+  }
+}
+
+function calcFC() {
+  const nascimento = document.getElementById('nascimento')?.value;
+  if (nascimento) {
+    const hoje = new Date();
+    const nasc = new Date(nascimento);
+    const idade = hoje.getFullYear() - nasc.getFullYear();
+    const fcMax = Math.round(208 - (0.7 * idade));
+    document.getElementById('fc_max_display').value = `${fcMax} bpm`;
+    document.getElementById('zona_alvo_display').value = `${Math.round(fcMax*0.6)}–${Math.round(fcMax*0.8)} bpm`;
+  }
+}
+
+function calcRecuperacao() {
+  const pos = parseFloat(document.getElementById('fc_esforco')?.value);
+  const rec = parseFloat(document.getElementById('fc_rec1')?.value);
+  if (pos && rec) {
+    const idx = pos - rec;
+    let cls = idx >= 22 ? 'Excelente' : idx >= 15 ? 'Bom' : idx >= 8 ? 'Regular' : 'Fraco';
+    document.getElementById('rec_display').value = `${idx} bpm — ${cls}`;
+  }
+}
+
+function calcAgua() {
+  const peso = parseFloat(document.getElementById('peso')?.value);
+  const nascimento = document.getElementById('nascimento')?.value;
+  const sexo = document.getElementById('sexo')?.value;
+  const nivel = document.getElementById('nivel')?.value;
+  if (!peso || !nascimento) return;
+
+  const idade = new Date().getFullYear() - new Date(nascimento).getFullYear();
+
+  // Base por faixa etária — OMS / Ministério da Saúde BR
+  let mlPorKg = 35;
+  if (idade <= 17) mlPorKg = 40;
+  else if (idade >= 60) mlPorKg = 30;
+
+  let base = peso * mlPorKg;
+
+  // Ajuste por sexo — EFSA (2010), NASEM (2005)
+  if (sexo === 'Masculino') base += 300;
+
+  // Ajuste por nível de atividade — ACSM Position Stand, Sawka et al. (2007)
+  if (nivel === 'Ativo (treina 3x/semana)') base += 300;
+  else if (nivel === 'Muito ativo (treina 5x ou mais)') base += 600;
+
+  const total = Math.round(base);
+  const pura = Math.round(total * 0.80); // 80% deve vir de líquidos, 20% dos alimentos
+  const copos = Math.round(pura / 200);
+  const garrafas = (pura / 500).toFixed(1);
+
+  document.getElementById('agua_total').value = `${total.toLocaleString('pt-BR')} ml (${(total/1000).toFixed(1)} L)`;
+  document.getElementById('agua_pura').value = `${pura.toLocaleString('pt-BR')} ml (${(pura/1000).toFixed(1)} L)`;
+  document.getElementById('agua_copos').value = `${copos} copos`;
+  document.getElementById('agua_garrafas').value = `${garrafas} garrafas`;
+}
+
+function calcRockport() {
+  const tempo = parseFloat(document.getElementById('rockport_tempo')?.value);
+  const fc = parseFloat(document.getElementById('rockport_fc')?.value);
+  const peso = parseFloat(document.getElementById('peso')?.value);
+  const sexo = document.getElementById('sexo')?.value;
+  const nascimento = document.getElementById('nascimento')?.value;
+  if (!tempo || !fc || !peso || !nascimento) return;
+  const idade = new Date().getFullYear() - new Date(nascimento).getFullYear();
+  const sexoNum = sexo === 'Masculino' ? 1 : 0;
+  const pesoLb = peso * 2.205;
+  const vo2 = 132.853 - (0.0769 * pesoLb) - (0.3877 * idade) + (6.315 * sexoNum) - (3.2649 * tempo) - (0.1565 * fc);
+  const vo2r = vo2.toFixed(1);
+  document.getElementById('rockport_vo2').value = `${vo2r} ml/kg/min`;
+  const v = parseFloat(vo2r);
+  let cls = '';
+  if (sexo === 'Masculino') cls = v >= 52 ? 'Excelente' : v >= 45 ? 'Bom' : v >= 38 ? 'Regular' : v >= 32 ? 'Abaixo da média' : 'Fraco';
+  else cls = v >= 45 ? 'Excelente' : v >= 38 ? 'Bom' : v >= 31 ? 'Regular' : v >= 25 ? 'Abaixo da média' : 'Fraco';
+  document.getElementById('rockport_class').value = cls;
+}
+
+function calcCooper() {
+  const dist = parseFloat(document.getElementById('cooper_dist')?.value);
+  const nascimento = document.getElementById('nascimento')?.value;
+  const sexo = document.getElementById('sexo')?.value;
+  if (!dist) return;
+  const vo2 = ((dist - 504.9) / 44.73).toFixed(1);
+  document.getElementById('vo2_display').value = `${vo2} ml/kg/min`;
+  let cls = '';
+  const v = parseFloat(vo2);
+  if (sexo === 'Masculino') cls = v >= 52 ? 'Excelente' : v >= 45 ? 'Bom' : v >= 38 ? 'Regular' : v >= 32 ? 'Abaixo da média' : 'Fraco';
+  else cls = v >= 45 ? 'Excelente' : v >= 38 ? 'Bom' : v >= 31 ? 'Regular' : v >= 25 ? 'Abaixo da média' : 'Fraco';
+  document.getElementById('cooper_class').value = cls;
+}
+
+document.addEventListener('input', (e) => {
+  const id = e.target.id;
+  if (['peso','altura'].includes(id)) calcIMC();
+  if (['c_cintura','c_quadril'].includes(id)) calcRCQ();
+  if (['perc_gordura','peso'].includes(id)) calcComposicao();
+  if (id === 'nascimento') calcFC();
+  if (['fc_esforco','fc_rec1'].includes(id)) calcRecuperacao();
+  if (id === 'cooper_dist') calcCooper();
+  if (['peso','nascimento','altura'].includes(id)) { calcAgua(); calcTMB(); }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'nascimento') { calcFC(); calcAgua(); calcTMB(); }
+  if (['sexo','nivel'].includes(e.target.id)) { calcAgua(); calcTMB(); }
+  if (e.target.id === 'obj_calorico') calcMetas();
+});
+
+function getVal(id) { return document.getElementById(id)?.value || ''; }
+
+async function gerarTreino() {
+  const nome = getVal('nome');
+  if (!nome) { alert('Preencha o nome do aluno na aba 1 antes de gerar a prescrição.'); trocarAba(0); return; }
+
+  const nascimento = getVal('nascimento');
+  let idade = '';
+  if (nascimento) { idade = new Date().getFullYear() - new Date(nascimento).getFullYear() + ' anos'; }
+
+  const btn = document.getElementById('btn-avaliar');
+  btn.disabled = true; btn.textContent = 'Gerando prescrição...';
+
+  const res = document.getElementById('resultado');
+  const content = document.getElementById('treino-content');
+  res.style.display = 'block';
+  content.innerHTML = '<div class="loading"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span><br><br><span style="font-size:0.9rem">Elaborando prescrição de treino...</span></div>';
+  res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const resumo = `
+DADOS DO ALUNO:
+- Nome: ${nome} | Idade: ${idade} | Sexo: ${getVal('sexo')} | Profissão: ${getVal('profissao')}
+- Objetivo: ${getVal('objetivo')} | Nível: ${getVal('nivel')} | Tempo de prática: ${getVal('tempo_pratica')} anos
+- Dias disponíveis: ${getVal('dias_treino')} | Horário: ${getVal('horario')} | Local: ${getVal('local')}
+- Doenças: ${getVal('doencas') || 'nenhuma'} | Lesões: ${getVal('lesoes') || 'nenhuma'} | Medicamentos: ${getVal('medicamentos') || 'nenhum'}
+- Hábitos: ${getVal('habitos') || 'não informado'}
+
+MEDIDAS ANTROPOMÉTRICAS:
+- Peso: ${getVal('peso')} kg | Altura: ${getVal('altura')} cm | IMC: ${getVal('imc_display')}
+- Cintura: ${getVal('c_cintura')} cm | Quadril: ${getVal('c_quadril')} cm | RCQ: ${getVal('rcq_display')}
+- Tórax: ${getVal('c_torax')} cm | Abdome: ${getVal('c_abdome')} cm | Pescoço: ${getVal('c_pescoco')} cm
+- Braço relaxado: ${getVal('c_braco_r')} cm | Braço contraído: ${getVal('c_braco_c')} cm
+- Coxa: ${getVal('c_coxa')} cm | Panturrilha: ${getVal('c_panturrilha')} cm
+
+COMPOSIÇÃO CORPORAL:
+- % Gordura: ${getVal('perc_gordura')}% | Massa gorda: ${getVal('massa_gorda_display')} | Massa magra: ${getVal('massa_magra_display')}
+- Peso ideal estimado: ${getVal('peso_ideal')} kg
+
+AVALIAÇÃO CARDIOVASCULAR:
+- PA repouso: ${getVal('pa_repouso')} | FC repouso: ${getVal('fc_repouso')} bpm
+- FC máxima estimada: ${getVal('fc_max_display')} | Zona alvo: ${getVal('zona_alvo_display')}
+- FC pós-esforço: ${getVal('fc_esforco')} bpm | Recuperação 1 min: ${getVal('fc_rec1')} bpm | Índice: ${getVal('rec_display')}
+- PA pós-esforço: ${getVal('pa_esforco')}
+
+TESTE DE COOPER:
+- Distância: ${getVal('cooper_dist')} metros | VO₂ máx: ${getVal('vo2_display')} | Classificação: ${getVal('cooper_class')}
+- Observações: ${getVal('obs_cooper') || 'nenhuma'}
+
+TESTE DE ROCKPORT (1 milha):
+- Tempo: ${getVal('rockport_tempo')} min | FC ao final: ${getVal('rockport_fc')} bpm
+- VO₂ máx estimado: ${getVal('rockport_vo2')} | Classificação: ${getVal('rockport_class')}
+- Observações: ${getVal('obs_rockport') || 'nenhuma'}
+
+OBSERVAÇÕES DO PROFESSOR: ${getVal('obs_gerais') || 'nenhuma'}
+
+GASTO ENERGÉTICO (METs — Ainsworth et al., 2011 / Harris-Benedict revisada, Roza & Shizgal, 1984):
+- TMB: ${getVal('tmb_display')} | GET Total: ${getVal('get_total')}
+- Gasto atividades: ${getVal('get_atividades')}
+- Objetivo calórico: ${getVal('obj_calorico')} | Meta: ${getVal('meta_kcal')}
+- Proteína: ${getVal('macro_ptn')} | Carboidratos: ${getVal('macro_cho')} | Gorduras: ${getVal('macro_fat')}
+
+HIDRATAÇÃO DIÁRIA RECOMENDADA (calculada):
+- Total de líquidos: ${getVal('agua_total')} | Água pura: ${getVal('agua_pura')}
+- Equivalente a: ${getVal('agua_copos')} / ${getVal('agua_garrafas')}
+- Base: 35 ml/kg (OMS) com ajustes por sexo e nível de atividade (ACSM/EFSA)`;
+
+  const prompt = `Você é o Prof. Gustavo Quites, professor de educação física com CREF G-14.510 e 18 anos de experiência em Belo Horizonte. Com base na ficha de avaliação física abaixo, elabore uma prescrição de treino completa e profissional.
+
+${resumo}
+
+Elabore uma prescrição contendo:
+1. Resumo da avaliação com os principais achados (IMC, composição corporal, condicionamento cardiorrespiratório)
+2. Metas realistas para 30, 60 e 90 dias
+3. Programa de treino semanal detalhado (divisão por dias, exercícios, séries, repetições, intervalos)
+4. Prescrição de exercício aeróbico (intensidade baseada na FC alvo)
+5. Orientações específicas considerando lesões/limitações encontradas
+6. Próximos passos e data sugerida para reavaliação
+
+Seja técnico, detalhado e profissional. Use os dados reais da avaliação para embasar cada recomendação.`;
+
+  try {
+    const response = await fetch('/api/treino', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
+    });
+    const data = await response.json();
+    if (!response.ok || data.error) {
+      const msg = data.error?.message || data.error || 'Erro na comunicação com o servidor.';
+      content.textContent = '⚠️ Erro: ' + msg + '\n\nVerifique se a chave da API está configurada corretamente no Netlify.';
+    } else {
+      const text = data.content?.map(i => i.text || '').join('\n') || 'Resposta vazia. Tente novamente.';
+      content.textContent = text;
+    }
+  } catch (e) {
+    content.textContent = '⚠️ Erro de conexão: ' + e.message + '\n\nVerifique sua internet e tente novamente.';
+  }
+  btn.disabled = false; btn.textContent = 'Gerar prescrição de treino →';
+}
+</script>
+</body>
+</html>
